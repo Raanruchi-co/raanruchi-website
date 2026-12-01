@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="mr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>रानरुची (Raanruchi) | Paud–Darawali Road, Mulshi</title>
+  <meta name="description" content="रानरुची (Raanruchi) — Family restaurant & agro retreat on Paud–Darawali Road towards Tamhini Ghat, Mulshi. Chai, Misal Pav, Kanda Bhaji, Pohe, Upit, Pithla Bhakari, Chicken & Mutton Thali." />
+  <meta name="theme-color" content="#1f3a2c" />
+
+  <!-- Fonts: Marathi Devanagari + Clean English -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Rozha+One&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: {
+              900: '#16291f',
+              800: '#1f3a2c',
+              700: '#2b4f3c',
+              100: '#e8efe9'
+            },
+            terracotta: {
+              600: '#b4532a',
+              500: '#cc6336',
+              100: '#faece4'
+            },
+            sand: {
+              50: '#faf7f2',
+              100: '#f2ece1',
+              200: '#e4dac8'
+            },
+            ink: {
+              900: '#1b1917',
+              700: '#44403c',
+              500: '#78716c'
+            }
+          },
+          fontFamily: {
+            display: ['"Rozha One"', '"Noto Sans Devanagari"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', '"Noto Sans Devanagari"', 'sans-serif'],
+            mr: ['"Noto Sans Devanagari"', '"Plus Jakarta Sans"', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Local SEO Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "Raanruchi Agro tourism (रानरुची)",
+    "servesCuisine": ["Maharashtrian", "Puneri", "Breakfast", "Thali", "Snacks"],
+    "telephone": ["+917057272227", "+918600220006"],
+    "openingHours": "Mo-Su 07:00-22:00",
+    "hasMap": "https://www.google.com/maps/place/Raanruchi+Agro+tourism/data=!4m7!3m6!1s0x3bc2a369bb71d0cb:0x31dda9df4f1dbc59!8m2!3d18.5347929!4d73.6529249!16s%2Fg%2F11zh8pjs7l!19sChIJy9Bxu2mjwjsRWbwdT9-p3TE?authuser=0&hl=en&g_ep=EgoyMDI2MTEyMy4wIJJjKgBIAVAD&rclk=1",
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 18.5347929,
+      "longitude": 73.6529249
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Survey No. 458, Opposite Swaraj Enterprises, Near Satya Minerals Pvt. Ltd., Paud-Darawali Road",
+      "addressLocality": "Mulshi",
+      "addressRegion": "MH",
+      "postalCode": "412115",
+      "addressCountry": "IN"
+    }
+  }
+  </script>
+
+  <style>
+    body {
+      background-color: #faf7f2;
+      color: #1b1917;
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif;
+    }
+    .font-marathi-display {
+      font-family: 'Rozha One', 'Noto Sans Devanagari', serif;
+    }
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 3px solid #cc6336;
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-terracotta-500 selection:text-white">
+
+  <!-- Skip to Main Content -->
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-forest-800 focus:text-white focus:px-4 focus:py-2 focus:rounded-lg">
+    Skip to main content
+  </a>
+
+  <!-- Top Utility Bar -->
+  <div class="bg-forest-900 text-sand-100 text-xs sm:text-sm py-2.5 px-4 border-b border-forest-700/60">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-3">
+        <span id="open-status-badge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-200 border border-emerald-400/30">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span id="open-status-text">Checking IST hours...</span>
+        </span>
+        <span class="text-sand-200/90">Daily: <strong>7:00 AM – 10:00 PM</strong></span>
+      </div>
+
+      <div class="flex items-center gap-3 sm:gap-4">
+        <a href="tel:+917057272227" class="hover:text-terracotta-100 underline-offset-2 hover:underline">
+          📞 70572 72227
+        </a>
+        <span class="text-sand-200/40">|</span>
+        <a href="tel:+918600220006" class="hover:text-terracotta-100 underline-offset-2 hover:underline">
+          📞 86002 20006
+        </a>
+        <button
+          id="lang-toggle"
+          type="button"
+          class="ml-1 px-3 py-1 rounded-md bg-sand-100 text-forest-900 font-semibold text-xs hover:bg-white transition cursor-pointer"
+          aria-label="Toggle language between Marathi and English"
+        >
+          English / मराठी
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation -->
+  <header class="sticky top-0 z-40 bg-sand-50/95 backdrop-blur border-b border-sand-200">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
+      <a href="#" class="flex items-center gap-2.5 group">
+        <span class="font-marathi-display text-3xl text-forest-800 group-hover:text-terracotta-600 transition">
+          रानरुची
+        </span>
+        <span class="hidden sm:inline-block text-xs uppercase tracking-wider font-semibold px-2 py-0.5 rounded bg-sand-200 text-ink-700">
+          Mulshi • Tamhini Road
+        </span>
+      </a>
+
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-6 text-sm font-medium text-ink-700">
+        <a href="#menu" class="hover:text-forest-800 transition" data-i18n="navMenu">Menu</a>
+        <a href="#spot" class="hover:text-forest-800 transition" data-i18n="navSpot">The Spot</a>
+        <a href="#reserve" class="hover:text-forest-800 transition" data-i18n="navReserve">Pre-Order / Table</a>
+        <a href="#location" class="hover:text-forest-800 transition" data-i18n="navLocation">Location</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <a
+          id="nav-maps-btn"
+          href="https://www.google.com/maps/place/Raanruchi+Agro+tourism/data=!4m7!3m6!1s0x3bc2a369bb71d0cb:0x31dda9df4f1dbc59!8m2!3d18.5347929!4d73.6529249!16s%2Fg%2F11zh8pjs7l!19sChIJy9Bxu2mjwjsRWbwdT9-p3TE?authuser=0&hl=en&g_ep=EgoyMDI2MTEyMy4wIJJjKgBIAVAD&rclk=1"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="px-3.5 py-2 rounded-lg bg-forest-800 hover:bg-forest-700 text-white text-xs sm:text-sm font-semibold transition"
+          data-i18n="directionsBtn"
+        >
+          Google Maps Directions
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden border-b border-sand-200 bg-gradient-to-b from-sand-100 to-sand-50">
+      <div class="max-w-6xl mx-auto px-4 py-12 lg:py-16 grid lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-5">
+          <div class="inline-flex flex-wrap items-center gap-2 text-xs sm:text-sm font-medium text-forest-800 bg-forest-100 px-3.5 py-1.5 rounded-full">
+            <span>📍 Paud–Darawali Road (Towards Tamhini Ghat)</span>
+            <span>•</span>
+            <span>Open 7 AM – 10 PM</span>
+          </div>
+
+          <h1 class="space-y-1">
+            <span class="block font-marathi-display text-5xl sm:text-6xl lg:text-7xl text-forest-900 leading-tight">
+              रानरुची
+            </span>
+            <span class="block text-xl sm:text-2xl font-semibold text-terracotta-600" data-i18n="heroSub">
+              घाटाचा वळणदार रस्ता, गरमागरम चहा आणि पोटभर जेवण — एकाच थांब्यावर!
+            </span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-ink-700 max-w-2xl leading-relaxed" data-i18n="heroWit">
+            पुणेरी म्हणीत सांगायचं तर — ताम्हिणीच्या वाटेवर गाडीचा वेग कमी करा, आणि भूक लागली असेल तर अजिबात लाज न बाळगता इथेच ब्रेक लावा. चहा, कांदा भजी, मिसळ पाव, पोहे, उपीट, पिठलं-भाकरी आणि चिकन-मटण थाळी — सगळं घरगुती आणि मनापासून!
+          </p>
+
+          <div class="flex flex-wrap gap-3 pt-1">
+            <a href="#menu" class="px-5 py-3 rounded-xl bg-terracotta-600 hover:bg-terracotta-500 text-white font-semibold text-sm sm:text-base transition shadow-sm" data-i18n="seeMenuBtn">
+              See Today's Menu
+            </a>
+            <a href="#reserve" class="px-5 py-3 rounded-xl bg-forest-800 hover:bg-forest-700 text-white font-semibold text-sm sm:text-base transition" data-i18n="whatsappBtn">
+              WhatsApp Before You Arrive
+            </a>
+            <a href="tel:+917057272227" class="px-5 py-3 rounded-xl bg-white hover:bg-sand-100 text-ink-900 border border-sand-200 font-semibold text-sm sm:text-base transition">
+              Call 70572 72227
+            </a>
+          </div>
+
+          <!-- Puneri & Family Wit Strip -->
+          <div class="grid sm:grid-cols-2 gap-3 pt-3 text-sm">
+            <div class="p-3.5 rounded-xl bg-white border border-sand-200">
+              <p class="font-semibold text-forest-800">“घाट चढताना गाडी थकली तर चालेल, पण पोट रिकामं नको!”</p>
+              <p class="text-xs text-ink-500 mt-0.5">Quick Chai, Pohe, Upit, Kanda Bhaji & Misal Pav</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-white border border-sand-200">
+              <p class="font-semibold text-forest-800">“फॅमिलीसोबत आलात तर निवांत बसा — घाई आम्हाला नाही, तुम्हालाही नको!”</p>
+              <p class="text-xs text-ink-500 mt-0.5">Pithla Bhakri, Chicken Thali, Mutton Thali & Special Thalis</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Visual -->
+        <div class="lg:col-span-5">
+          <figure class="rounded-2xl overflow-hidden border border-sand-200 bg-white shadow-md">
+            <img
+              src="images/stone-sign.jpg"
+              alt="Carved stone signage reading रानरुची in Marathi at Raanruchi on Paud-Darawali Road"
+              class="w-full h-80 sm:h-96 object-cover"
+            />
+            <figcaption class="p-4 text-sm text-ink-700 flex items-center justify-between gap-2 bg-white">
+              <span><strong>रानरुची</strong> stone landmark on Paud–Darawali Road</span>
+              <span class="text-xs font-semibold text-terracotta-600 shrink-0">Mulshi, MH</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Menu Section (Photos Displayed Directly Inside Each Dish Card) -->
+    <section id="menu" class="py-14 px-4 max-w-6xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <p class="text-xs uppercase tracking-widest font-bold text-terracotta-600">Menu • मेन्यू</p>
+          <h2 class="text-3xl sm:text-4xl font-bold text-forest-900 mt-1" data-i18n="menuTitle">
+            Chai, Nashta, Thali & Road-Trip Staples
+          </h2>
+          <p class="text-ink-700 mt-1 text-sm sm:text-base" data-i18n="menuSub">
+            Every dish card shows its photo right with the name so guests know what they're getting—prices can be updated anytime in code.
+          </p>
+        </div>
+
+        <!-- Filter Buttons -->
+        <div role="group" aria-label="Filter menu items" class="flex flex-wrap gap-2">
+          <button data-filter="all" class="menu-filter-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-forest-800 text-white cursor-pointer">All</button>
+          <button data-filter="quick" class="menu-filter-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-sand-100 text-ink-700 hover:bg-sand-200 cursor-pointer">Chai & Nashta</button>
+          <button data-filter="veg" class="menu-filter-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-sand-100 text-ink-700 hover:bg-sand-200 cursor-pointer">Veg</button>
+          <button data-filter="nonveg" class="menu-filter-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-sand-100 text-ink-700 hover:bg-sand-200 cursor-pointer">Chicken & Mutton</button>
+        </div>
+      </div>
+
+      <div id="menu-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- The Spot & Property Gallery -->
+    <section id="spot" class="py-14 px-4 bg-sand-100/70 border-y border-sand-200">
+      <div class="max-w-6xl mx-auto">
+        <div class="mb-8">
+          <p class="text-xs uppercase tracking-widest font-bold text-terracotta-600">Space & Surroundings</p>
+          <h2 class="text-3xl sm:text-4xl font-bold text-forest-900 mt-1">Open Air, Hills & Poolside Space</h2>
+          <p class="text-ink-700 mt-1 text-sm sm:text-base max-w-3xl">
+            Whether you are stopping for a quick 15-minute tea break on the way to Tamhini Ghat or relaxing with family and friends beside the hills, pool, and lotus pond—there is plenty of room to breathe.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <figure class="rounded-2xl overflow-hidden bg-white border border-sand-200">
+            <img src="images/daylight-pavilion.jpg" alt="Two-tier covered pavilion and pool in daylight at Raanruchi" class="w-full h-60 object-cover" loading="lazy" />
+            <figcaption class="p-3 text-sm font-medium text-ink-700">Two-Tier Covered Pavilion & Pool</figcaption>
+          </figure>
+
+          <figure class="rounded-2xl overflow-hidden bg-white border border-sand-200">
+            <img src="images/dining-roof.jpg" alt="Red-tiled dining shelter surrounded by palms at dusk" class="w-full h-60 object-cover" loading="lazy" />
+            <figcaption class="p-3 text-sm font-medium text-ink-700">Red-Tiled Pavilion & Palms</figcaption>
+          </figure>
+
+          <figure class="rounded-2xl overflow-hidden bg-white border border-sand-200">
+            <img src="images/hills-pool-view.jpg" alt="Pool edge facing Mulshi hills at sunset" class="w-full h-60 object-cover" loading="lazy" />
+            <figcaption class="p-3 text-sm font-medium text-ink-700">Poolside View Toward Mulshi Hills</figcaption>
+          </figure>
+
+          <figure class="rounded-2xl overflow-hidden bg-white border border-sand-200">
+            <img src="images/lotus-pond.jpg" alt="Lotus bud and lily pads in round planter pond surrounded by greenery" class="w-full h-60 object-cover" loading="lazy" />
+            <figcaption class="p-3 text-sm font-medium text-ink-700">Lotus Pond & Garden Corner</figcaption>
+          </figure>
+
+          <figure class="rounded-2xl overflow-hidden bg-white border border-sand-200">
+            <img src="images/pool-slides-day.jpg" alt="Swimming pool with colorful water slides and hills in the background" class="w-full h-60 object-cover" loading="lazy" />
+            <figcaption class="p-3 text-sm font-medium text-ink-700">Pool, Slides & Hill Backdrop</figcaption>
+          </figure>
+
+          <figure class="rounded-2xl overflow-hidden bg-white border border-sand-200">
+            <img src="images/courtyard-sunset.jpg" alt="Golden hour sunset over the open courtyard and hills" class="w-full h-60 object-cover" loading="lazy" />
+            <figcaption class="p-3 text-sm font-medium text-ink-700">Golden Hour Courtyard</figcaption>
+          </figure>
+
+          <figure class="rounded-2xl overflow-hidden bg-white border border-sand-200">
+            <img src="images/sunset-pavilion-1.jpg" alt="Sunset glow reflecting on the water beside the two-tier pavilion" class="w-full h-60 object-cover" loading="lazy" />
+            <figcaption class="p-3 text-sm font-medium text-ink-700">Evening Glow by the Pavilion</figcaption>
+          </figure>
+
+          <figure class="rounded-2xl overflow-hidden bg-white border border-sand-200">
+            <img src="images/sunset-pool.jpg" alt="Sunset sky and palm reflections over the pool" class="w-full h-60 object-cover" loading="lazy" />
+            <figcaption class="p-3 text-sm font-medium text-ink-700">Sunset Reflections</figcaption>
+          </figure>
+
+          <figure class="rounded-2xl overflow-hidden bg-white border border-sand-200">
+            <img src="images/sunset-slides.jpg" alt="Sunset view with water slides and dining pavilion" class="w-full h-60 object-cover" loading="lazy" />
+            <figcaption class="p-3 text-sm font-medium text-ink-700">Dusk Over the Slides & Deck</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- WhatsApp Pre-Order / Table Note Section (Placed Before Location & Footer) -->
+    <section id="reserve" class="py-14 px-4 max-w-4xl mx-auto">
+      <div class="rounded-2xl bg-white border border-sand-200 p-6 sm:p-8 shadow-sm">
+        <p class="text-xs uppercase tracking-widest font-bold text-terracotta-600">Quick Heads-Up via WhatsApp</p>
+        <h2 class="text-2xl sm:text-3xl font-bold text-forest-900 mt-1">
+          Heading Toward Tamhini Ghat? Message Ahead!
+        </h2>
+        <p class="text-sm sm:text-base text-ink-700 mt-1">
+          Traveling with family, friends, or a group and want chai, misal, or thalis hot when you pull up? Send a quick WhatsApp message to either number.
+        </p>
+
+        <form id="wa-form" class="mt-6 grid sm:grid-cols-2 gap-4">
+          <div>
+            <label for="guest-name" class="block text-sm font-semibold text-ink-900 mb-1">Your Name</label>
+            <input id="guest-name" type="text" required placeholder="e.g., Rohan / Group of 6" class="w-full px-3.5 py-2.5 rounded-xl border border-sand-200 bg-sand-50 text-ink-900" />
+          </div>
+
+          <div>
+            <label for="wa-target" class="block text-sm font-semibold text-ink-900 mb-1">Send WhatsApp To</label>
+            <select id="wa-target" class="w-full px-3.5 py-2.5 rounded-xl border border-sand-200 bg-sand-50 text-ink-900">
+              <option value="917057272227">+91 70572 72227</option>
+              <option value="918600220006">+91 86002 20006</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="arrival-time" class="block text-sm font-semibold text-ink-900 mb-1">Approx. Arrival Time</label>
+            <input id="arrival-time" type="text" placeholder="e.g., Around 9:30 AM or 1:15 PM" class="w-full px-3.5 py-2.5 rounded-xl border border-sand-200 bg-sand-50 text-ink-900" />
+          </div>
+
+          <div>
+            <label for="guest-count" class="block text-sm font-semibold text-ink-900 mb-1">People Coming</label>
+            <input id="guest-count" type="number" min="1" max="100" value="4" class="w-full px-3.5 py-2.5 rounded-xl border border-sand-200 bg-sand-50 text-ink-900" />
+          </div>
+
+          <div class="sm:col-span-2">
+            <label for="order-notes" class="block text-sm font-semibold text-ink-900 mb-1">What Are You Craving?</label>
+            <textarea id="order-notes" rows="3" placeholder="e.g., 4 Chai, 2 Kanda Bhaji, 2 Misal Pav, 2 Chicken Thali..." class="w-full px-3.5 py-2.5 rounded-xl border border-sand-200 bg-sand-50 text-ink-900"></textarea>
+          </div>
+
+          <div class="sm:col-span-2 flex flex-wrap items-center gap-3">
+            <button type="submit" class="px-6 py-3 rounded-xl bg-forest-800 hover:bg-forest-700 text-white font-semibold text-sm sm:text-base transition cursor-pointer">
+              Open WhatsApp Message
+            </button>
+            <span class="text-xs text-ink-500">Opens WhatsApp with your details pre-filled—nothing is auto-sent without your tap.</span>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Location & Directions Section -->
+    <section id="location" class="py-14 px-4 bg-forest-900 text-sand-50">
+      <div class="max-w-6xl mx-auto grid lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-4">
+          <p class="text-xs uppercase tracking-widest font-bold text-terracotta-100">Location & Hours</p>
+          <h2 class="text-3xl sm:text-4xl font-bold">Find रानरुची on Paud–Darawali Road</h2>
+          <p class="text-sand-100/90 text-base leading-relaxed">
+            Survey No. 458, Opposite to Swaraj Enterprises – Precise & Quality Nuts & Bolts, Near Satya Minerals Pvt. Ltd., Paud–Darawali Road, Taluka Mulshi, Maharashtra 412115, India.
+          </p>
+
+          <div class="grid sm:grid-cols-2 gap-4 pt-2 text-sm">
+            <div class="p-4 rounded-xl bg-forest-800 border border-forest-700">
+              <div class="font-semibold text-terracotta-100">Opening Hours</div>
+              <div class="text-lg font-bold mt-1">7:00 AM – 10:00 PM</div>
+              <div class="text-xs text-sand-200/80 mt-0.5">Open all days • IST</div>
+            </div>
+            <div class="p-4 rounded-xl bg-forest-800 border border-forest-700">
+              <div class="font-semibold text-terracotta-100">Phone & WhatsApp</div>
+              <div class="mt-1 space-y-1 font-semibold">
+                <div><a href="tel:+917057272227" class="hover:underline">+91 70572 72227</a></div>
+                <div><a href="tel:+918600220006" class="hover:underline">+91 86002 20006</a></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Directions Button & Direct Google Maps Pin Right Under It -->
+          <div class="pt-3 space-y-2.5">
+            <a
+              id="directions-cta-btn"
+              href="https://www.google.com/maps/place/Raanruchi+Agro+tourism/data=!4m7!3m6!1s0x3bc2a369bb71d0cb:0x31dda9df4f1dbc59!8m2!3d18.5347929!4d73.6529249!16s%2Fg%2F11zh8pjs7l!19sChIJy9Bxu2mjwjsRWbwdT9-p3TE?authuser=0&hl=en&g_ep=EgoyMDI2MTEyMy4wIJJjKgBIAVAD&rclk=1"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-terracotta-600 hover:bg-terracotta-500 text-white font-bold text-sm sm:text-base transition shadow-md"
+            >
+              🗺️ Open Directions in Google Maps
+            </a>
+            <div class="text-xs sm:text-sm text-sand-200/90">
+              Direct Google Maps Pin:
+              <a
+                href="https://www.google.com/maps/place/Raanruchi+Agro+tourism/data=!4m7!3m6!1s0x3bc2a369bb71d0cb:0x31dda9df4f1dbc59!8m2!3d18.5347929!4d73.6529249!16s%2Fg%2F11zh8pjs7l!19sChIJy9Bxu2mjwjsRWbwdT9-p3TE?authuser=0&hl=en&g_ep=EgoyMDI2MTEyMy4wIJJjKgBIAVAD&rclk=1"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="underline text-terracotta-100 hover:text-white break-all"
+              >
+                Raanruchi Agro tourism on Google Maps (18.5348° N, 73.6529° E)
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="rounded-2xl overflow-hidden border border-forest-700 bg-forest-800 shadow-lg">
+            <iframe
+              title="Map showing Raanruchi Agro tourism on Paud-Darawali Road, Mulshi"
+              src="https://www.google.com/maps?q=18.5347929,73.6529249&z=16&output=embed"
+              class="w-full h-80 border-0"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-forest-900 text-sand-200 py-8 px-4 border-t border-forest-800 text-sm">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div>
+        <div class="font-marathi-display text-2xl text-white">रानरुची (Raanruchi)</div>
+        <p class="text-xs text-sand-200/80 mt-0.5">
+          Survey No. 458, Opp. Swaraj Enterprises, Near Satya Minerals Pvt. Ltd., Paud–Darawali Road, Mulshi 412115
+        </p>
+      </div>
+      <div class="text-xs text-sand-200/80 space-y-1 sm:text-right">
+        <div>Open Daily: 7:00 AM – 10:00 PM</div>
+        <div>Contact: <a href="tel:+917057272227" class="underline">70572 72227</a> • <a href="tel:+918600220006" class="underline">86002 20006</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const MENU_ITEMS = [
+      {
+        id: 'chai',
+        name: 'Chai & Bun Maska',
+        mr: 'चहा आणि बन मस्का',
+        cat: 'quick',
+        tag: 'Hot Road-Trip Essential',
+        price: 'Price TBD',
+        img: 'images/chai-bun-maska.jpg',
+        desc: 'Steaming hot tea and soft bun maska for early morning drives and ghat stops.'
+      },
+      {
+        id: 'misal-pav',
+        name: 'Misal Pav',
+        mr: 'मिसळ पाव',
+        cat: 'quick',
+        tag: 'Signature Favorite',
+        price: 'Price TBD',
+        img: 'images/misal-pav.jpg',
+        desc: 'Zanzanit misal served with pav, farsan, onion, lemon, and hot tea.'
+      },
+      {
+        id: 'alu-wadi',
+        name: 'Alu Wadi',
+        mr: 'अळू वडी',
+        cat: 'quick',
+        tag: 'Crispy Snack',
+        price: 'Price TBD',
+        img: 'images/alu-wadi.jpg',
+        desc: 'Crispy Maharashtrian alu wadi served hot with green chili and accompaniments.'
+      },
+      {
+        id: 'sabudana-vada',
+        name: 'Sabudana Vada & Chai',
+        mr: 'साबुदाणा वडा आणि चहा',
+        cat: 'quick',
+        tag: 'Crispy & Comforting',
+        price: 'Price TBD',
+        img: 'images/sabudana-vada.jpg',
+        desc: 'Golden sabudana vada served with curd, green chili, and cutting chai.'
+      },
+      {
+        id: 'kanda-bhaji',
+        name: 'Kanda Bhaji',
+        mr: 'कांदा भजी',
+        cat: 'quick',
+        tag: 'Crispy Snack',
+        price: 'Price TBD',
+        img: 'images/stone-sign.jpg',
+        desc: 'Crispy onion bhaji best enjoyed hot on a cool Mulshi morning or evening.'
+      },
+      {
+        id: 'pohe',
+        name: 'Pohe',
+        mr: 'पोहे',
+        cat: 'quick',
+        tag: 'Morning Nashta',
+        price: 'Price TBD',
+        img: 'images/stone-sign.jpg',
+        desc: 'Light, flavorful Maharashtrian poha prepared fresh for breakfast.'
+      },
+      {
+        id: 'upit',
+        name: 'Upit',
+        mr: 'उपीट',
+        cat: 'quick',
+        tag: 'Morning Nashta',
+        price: 'Price TBD',
+        img: 'images/stone-sign.jpg',
+        desc: 'Warm, comforting upma served fresh in the morning.'
+      },
+      {
+        id: 'pithla-bhakari',
+        name: 'Pithla Bhakari',
+        mr: 'पिठलं भाकरी',
+        cat: 'veg',
+        tag: 'Classic Maharashtrian',
+        price: 'Price TBD',
+        img: 'images/stone-sign.jpg',
+        desc: 'Traditional pithla with bhakari—hearty, rustic, and filling.'
+      },
+      {
+        id: 'chicken-thali',
+        name: 'Chicken Thali',
+        mr: 'चिकन थाळी',
+        cat: 'nonveg',
+        tag: 'Full Meal',
+        price: 'Price TBD',
+        img: 'images/stone-sign.jpg',
+        desc: 'Wholesome chicken thali for a proper lunch or dinner stop.'
+      },
+      {
+        id: 'mutton-thali',
+        name: 'Mutton Thali',
+        mr: 'मटण थाळी',
+        cat: 'nonveg',
+        tag: 'Full Meal',
+        price: 'Price TBD',
+        img: 'images/stone-sign.jpg',
+        desc: 'Rich, traditional mutton thali cooked for big appetites.'
+      },
+      {
+        id: 'special-chicken-mutton-thali',
+        name: 'Special Chicken & Mutton Thali',
+        mr: 'स्पेशल चिकन व मटण थाळी',
+        cat: 'nonveg',
+        tag: 'House Special',
+        price: 'Price TBD',
+        img: 'images/stone-sign.jpg',
+        desc: 'Loaded special thali spread for travelers and family feasts.'
+      }
+    ];
+
+    const I18N = {
+      en: {
+        navMenu: 'Menu',
+        navSpot: 'The Spot',
+        navReserve: 'Pre-Order / Table',
+        navLocation: 'Location',
+        directionsBtn: 'Google Maps Directions',
+        heroSub: 'Ghat Road, Hot Chai & Hearty Meals — All at One Stop!',
+        heroWit: 'In classic Pune style: take the ghat curves easy, and if hunger hits, pull right in without hesitation. Chai, Kanda Bhaji, Misal Pav, Pohe, Upit, Pithla Bhakari, and Chicken & Mutton Thalis — warm, welcoming, and made for travelers and families.',
+        seeMenuBtn: "See Today's Menu",
+        whatsappBtn: 'WhatsApp Before You Arrive',
+        menuTitle: 'Chai, Nashta, Thali & Road-Trip Staples',
+        menuSub: 'Every dish card shows its photo right with the name so guests know what they\'re getting—prices can be updated anytime in code.'
+      },
+      mr: {
+        navMenu: 'मेन्यू',
+        navSpot: 'परिसर',
+        navReserve: 'मेसेज / बुकिंग',
+        navLocation: 'पत्ता',
+        directionsBtn: 'गुगल मॅप्स दिशा',
+        heroSub: 'घाटाचा वळणदार रस्ता, गरमागरम चहा आणि पोटभर जेवण — एकाच थांब्यावर!',
+        heroWit: 'पुणेरी भाषेत सांगायचं तर — ताम्हिणीच्या वाटेवर गाडीचा वेग कमी करा, आणि भूक लागली असेल तर अजिबात लाज न बाळगता इथेच ब्रेक लावा. चहा, कांदा भजी, मिसळ पाव, पोहे, उपीट, पिठलं-भाकरी आणि चिकन-मटण थाळी — सगळं घरगुती आणि मनापासून!',
+        seeMenuBtn: 'आजचा मेन्यू पहा',
+        whatsappBtn: 'येण्यापूर्वी WhatsApp करा',
+        menuTitle: 'चहा, नाश्ता, थाळी आणि प्रवासातील खास पदार्थ',
+        menuSub: 'प्रत्येक पदार्थाच्या नावासोबत त्याचा फोटो दिलेला आहे — दर कोडमध्ये कधीही सहज बदलता येतील.'
+      }
+    };
+
+    let currentLang = 'en';
+    let currentFilter = 'all';
+
+    function renderMenu() {
+      const grid = document.getElementById('menu-grid');
+      const filtered = MENU_ITEMS.filter((item) => {
+        if (currentFilter === 'all') return true;
+        if (currentFilter === 'quick') return item.cat === 'quick';
+        if (currentFilter === 'veg') return item.cat === 'veg' || item.cat === 'quick';
+        if (currentFilter === 'nonveg') return item.cat === 'nonveg';
+        return true;
+      });
+
+      grid.innerHTML = filtered.map((item) => `
+        <article class="rounded-2xl bg-white border border-sand-200 overflow-hidden flex flex-col justify-between shadow-xs">
+          <div>
+            <img
+              src="${item.img}"
+              alt="${item.name} (${item.mr}) at Raanruchi"
+              class="w-full h-48 object-cover border-b border-sand-100"
+              loading="lazy"
+            />
+            <div class="p-5">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h3 class="text-lg font-bold text-forest-900">${item.name}</h3>
+                  <p class="text-sm font-semibold text-terracotta-600">${item.mr}</p>
+                </div>
+                <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-sand-100 text-ink-700 shrink-0">${item.tag}</span>
+              </div>
+              <p class="text-sm text-ink-700 mt-2.5">${item.desc}</p>
+            </div>
+          </div>
+          <div class="px-5 py-3 border-t border-sand-100 bg-sand-50/60 flex items-center justify-between text-xs font-semibold text-forest-800">
+            <span>${item.price}</span>
+            <span>7:00 AM – 10:00 PM</span>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function updateIstStatus() {
+      const now = new Date();
+      const istParts = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'Asia/Kolkata',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false
+      }).formatToParts(now);
+
+      const hour = Number(istParts.find((p) => p.type === 'hour')?.value || 0);
+      const minute = Number(istParts.find((p) => p.type === 'minute')?.value || 0);
+      const totalMinutes = hour * 60 + minute;
+      const isOpen = totalMinutes >= 7 * 60 && totalMinutes <= 22 * 60;
+
+      const badge = document.getElementById('open-status-badge');
+      const text = document.getElementById('open-status-text');
+
+      if (isOpen) {
+        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-200 border border-emerald-400/30';
+        text.textContent = 'Open Now (IST)';
+      } else {
+        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-500/20 text-amber-200 border border-amber-400/30';
+        text.textContent = 'Closed Now • Opens 7:00 AM IST';
+      }
+    }
+
+    document.querySelectorAll('.menu-filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentFilter = btn.dataset.filter;
+        document.querySelectorAll('.menu-filter-btn').forEach((b) => {
+          b.className = 'menu-filter-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-sand-100 text-ink-700 hover:bg-sand-200 cursor-pointer';
+        });
+        btn.className = 'menu-filter-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-forest-800 text-white cursor-pointer';
+        renderMenu();
+      });
+    });
+
+    document.getElementById('lang-toggle').addEventListener('click', () => {
+      currentLang = currentLang === 'en' ? 'mr' : 'en';
+      const dict = I18N[currentLang];
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.dataset.i18n;
+        if (dict[key]) el.textContent = dict[key];
+      });
+    });
+
+    document.getElementById('wa-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('guest-name').value.trim();
+      const target = document.getElementById('wa-target').value;
+      const arrival = document.getElementById('arrival-time').value.trim() || 'Not specified';
+      const guests = document.getElementById('guest-count').value || '1';
+      const notes = document.getElementById('order-notes').value.trim() || 'Table / food inquiry';
+
+      const message = `Namaskar Raanruchi!%0AName: ${encodeURIComponent(name)}%0AGuests: ${encodeURIComponent(guests)}%0AArrival Time: ${encodeURIComponent(arrival)}%0ANotes: ${encodeURIComponent(notes)}`;
+      window.open(`https://wa.me/${target}?text=${message}`, '_blank', 'noopener,noreferrer');
+    });
+
+    renderMenu();
+    updateIstStatus();
+    setInterval(updateIstStatus, 60000);
+  </script>
+</body>
+</html>
