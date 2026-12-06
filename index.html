@@ -7,12 +7,10 @@
   <meta name="description" content="रानरुची (Raanruchi) — Family restaurant & agro retreat on Paud–Darawali Road towards Tamhini Ghat, Mulshi. Chai, Misal Pav, Kanda Bhaji, Pohe, Upit, Pithla Bhakari, Chicken & Mutton Thali." />
   <meta name="theme-color" content="#1f3a2c" />
 
-  <!-- Fonts: Marathi Devanagari + Clean English -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Rozha+One&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -51,7 +49,6 @@
     };
   </script>
 
-  <!-- Local SEO Schema -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -99,12 +96,10 @@
 </head>
 <body class="antialiased selection:bg-terracotta-500 selection:text-white">
 
-  <!-- Skip to Main Content -->
   <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-forest-800 focus:text-white focus:px-4 focus:py-2 focus:rounded-lg">
     Skip to main content
   </a>
 
-  <!-- Top Utility Bar -->
   <div class="bg-forest-900 text-sand-100 text-xs sm:text-sm py-2.5 px-4 border-b border-forest-700/60">
     <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-3">
@@ -126,6 +121,7 @@
         <button
           id="lang-toggle"
           type="button"
+          aria-pressed="false"
           class="ml-1 px-3 py-1 rounded-md bg-sand-100 text-forest-900 font-semibold text-xs hover:bg-white transition cursor-pointer"
           aria-label="Toggle language between Marathi and English"
         >
@@ -135,7 +131,6 @@
     </div>
   </div>
 
-  <!-- Sticky Navigation -->
   <header class="sticky top-0 z-40 bg-sand-50/95 backdrop-blur border-b border-sand-200">
     <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
       <a href="#" class="flex items-center gap-2.5 group">
@@ -171,7 +166,6 @@
   </header>
 
   <main id="main-content">
-    <!-- Hero Section -->
     <section class="relative overflow-hidden border-b border-sand-200 bg-gradient-to-b from-sand-100 to-sand-50">
       <div class="max-w-6xl mx-auto px-4 py-10 lg:py-12 space-y-7">
         <div class="grid lg:grid-cols-12 gap-8 items-center">
@@ -208,7 +202,6 @@
             </div>
           </div>
 
-          <!-- Hero Visual (Aligned Right Beside Hero Content) -->
           <div class="lg:col-span-5">
             <figure class="rounded-2xl overflow-hidden border border-sand-200 bg-white shadow-md">
               <img
@@ -224,7 +217,6 @@
           </div>
         </div>
 
-        <!-- Dark Forest-Green 3-Card Quote Strip -->
         <div class="grid md:grid-cols-3 gap-4">
           <div class="p-5 rounded-2xl bg-forest-800 text-sand-50 border border-forest-700 shadow-xs">
             <p class="font-semibold text-base text-white leading-snug">“घाटातली वळणं लय भारी, पण रानरुचीची चव त्याहून न्यारी!”</p>
@@ -242,7 +234,6 @@
       </div>
     </section>
 
-    <!-- Highway Traveler Amenities Strip -->
     <section aria-label="Traveler Amenities" class="bg-white border-b border-sand-200 py-5 px-4">
       <div class="max-w-6xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         <div class="flex items-center gap-3 p-3 rounded-xl bg-sand-50 border border-sand-200/80">
@@ -279,7 +270,6 @@
       </div>
     </section>
 
-    <!-- Menu Section (Photos Displayed Directly Inside Each Dish Card) -->
     <section id="menu" class="py-14 px-4 max-w-6xl mx-auto">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
         <div>
@@ -288,23 +278,21 @@
             Chai, Nashta, Thali & Road-Trip Staples
           </h2>
           <p class="text-ink-700 mt-1 text-sm sm:text-base" data-i18n="menuSub">
-            Every dish card shows its photo right with the name so guests know what they're getting—prices can be updated anytime in code.
+            Freshly prepared to order—ask at the counter for today's specials and thali availability.
           </p>
         </div>
 
-        <!-- Filter Buttons -->
         <div role="group" aria-label="Filter menu items" class="flex flex-wrap gap-2">
-          <button data-filter="all" class="menu-filter-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-forest-800 text-white cursor-pointer">All</button>
-          <button data-filter="quick" class="menu-filter-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-sand-100 text-ink-700 hover:bg-sand-200 cursor-pointer">Chai & Nashta</button>
-          <button data-filter="veg" class="menu-filter-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-sand-100 text-ink-700 hover:bg-sand-200 cursor-pointer">Veg</button>
-          <button data-filter="nonveg" class="menu-filter-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-sand-100 text-ink-700 hover:bg-sand-200 cursor-pointer">Chicken & Mutton</button>
+          <button type="button" data-filter="all" aria-pressed="true" class="menu-filter-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-forest-800 text-white cursor-pointer">All</button>
+          <button type="button" data-filter="quick" aria-pressed="false" class="menu-filter-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-sand-100 text-ink-700 hover:bg-sand-200 cursor-pointer">Chai & Nashta</button>
+          <button type="button" data-filter="veg" aria-pressed="false" class="menu-filter-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-sand-100 text-ink-700 hover:bg-sand-200 cursor-pointer">Veg</button>
+          <button type="button" data-filter="nonveg" aria-pressed="false" class="menu-filter-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-sand-100 text-ink-700 hover:bg-sand-200 cursor-pointer">Chicken & Mutton</button>
         </div>
       </div>
 
       <div id="menu-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
     </section>
 
-    <!-- The Spot & Property Gallery -->
     <section id="spot" class="py-14 px-4 bg-sand-100/70 border-y border-sand-200">
       <div class="max-w-6xl mx-auto">
         <div class="mb-8">
@@ -364,7 +352,6 @@
       </div>
     </section>
 
-    <!-- Real Google Reviews Section -->
     <section id="reviews" class="py-14 px-4 max-w-6xl mx-auto">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
         <div>
@@ -442,7 +429,6 @@
       </div>
     </section>
 
-    <!-- Group & Table Inquiry via WhatsApp (No Advance Food-Order Waste) -->
     <section id="reserve" class="py-14 px-4 max-w-4xl mx-auto">
       <div class="rounded-2xl bg-white border border-sand-200 p-6 sm:p-8 shadow-sm">
         <p class="text-xs uppercase tracking-widest font-bold text-terracotta-600">Groups, Families & Table Inquiries</p>
@@ -456,12 +442,12 @@
         <form id="wa-form" class="mt-6 grid sm:grid-cols-2 gap-4">
           <div>
             <label for="guest-name" class="block text-sm font-semibold text-ink-900 mb-1">Your Name</label>
-            <input id="guest-name" type="text" required placeholder="e.g., Rohan / Shinde Family" class="w-full px-3.5 py-2.5 rounded-xl border border-sand-200 bg-sand-50 text-ink-900" />
+            <input id="guest-name" name="guestName" type="text" autocomplete="name" required placeholder="e.g., Rohan / Shinde Family" class="w-full px-3.5 py-2.5 rounded-xl border border-sand-200 bg-sand-50 text-ink-900" />
           </div>
 
           <div>
             <label for="wa-target" class="block text-sm font-semibold text-ink-900 mb-1">Send WhatsApp To</label>
-            <select id="wa-target" class="w-full px-3.5 py-2.5 rounded-xl border border-sand-200 bg-sand-50 text-ink-900">
+            <select id="wa-target" name="waTarget" class="w-full px-3.5 py-2.5 rounded-xl border border-sand-200 bg-sand-50 text-ink-900">
               <option value="917057272227">+91 70572 72227</option>
               <option value="918600220006">+91 86002 20006</option>
             </select>
@@ -469,30 +455,29 @@
 
           <div>
             <label for="arrival-time" class="block text-sm font-semibold text-ink-900 mb-1">Approx. Arrival Time</label>
-            <input id="arrival-time" type="text" placeholder="e.g., Sunday around 1:15 PM" class="w-full px-3.5 py-2.5 rounded-xl border border-sand-200 bg-sand-50 text-ink-900" />
+            <input id="arrival-time" name="arrivalTime" type="text" placeholder="e.g., Sunday around 1:15 PM" class="w-full px-3.5 py-2.5 rounded-xl border border-sand-200 bg-sand-50 text-ink-900" />
           </div>
 
           <div>
             <label for="guest-count" class="block text-sm font-semibold text-ink-900 mb-1">Group / Family Size</label>
-            <input id="guest-count" type="number" min="1" max="150" value="6" class="w-full px-3.5 py-2.5 rounded-xl border border-sand-200 bg-sand-50 text-ink-900" />
+            <input id="guest-count" name="guestCount" type="number" min="1" max="150" value="6" class="w-full px-3.5 py-2.5 rounded-xl border border-sand-200 bg-sand-50 text-ink-900" />
           </div>
 
           <div class="sm:col-span-2">
             <label for="order-notes" class="block text-sm font-semibold text-ink-900 mb-1">Visit Type or Questions</label>
-            <textarea id="order-notes" rows="3" placeholder="e.g., Family lunch (Chicken/Mutton Thali & Pithla Bhakri), pool/day visit inquiry, or seating for 8..." class="w-full px-3.5 py-2.5 rounded-xl border border-sand-200 bg-sand-50 text-ink-900"></textarea>
+            <textarea id="order-notes" name="orderNotes" rows="3" placeholder="e.g., Family lunch (Chicken/Mutton Thali & Pithla Bhakri), pool/day visit inquiry, or seating for 8..." class="w-full px-3.5 py-2.5 rounded-xl border border-sand-200 bg-sand-50 text-ink-900"></textarea>
           </div>
 
           <div class="sm:col-span-2 flex flex-wrap items-center gap-3">
             <button type="submit" class="px-6 py-3 rounded-xl bg-forest-800 hover:bg-forest-700 text-white font-semibold text-sm sm:text-base transition cursor-pointer">
               Open WhatsApp Inquiry
             </button>
-            <span class="text-xs text-ink-500">Opens WhatsApp with your inquiry pre-filled—nothing is auto-sent without your tap.</span>
+            <span class="text-xs text-ink-500">Opens WhatsApp with your inquiry pre-filled.</span>
           </div>
         </form>
       </div>
     </section>
 
-    <!-- Location & Directions Section -->
     <section id="location" class="py-14 px-4 bg-forest-900 text-sand-50">
       <div class="max-w-6xl mx-auto grid lg:grid-cols-12 gap-8 items-center">
         <div class="lg:col-span-7 space-y-4">
@@ -517,7 +502,6 @@
             </div>
           </div>
 
-          <!-- Directions Button & Direct Google Maps Pin Right Under It -->
           <div class="pt-3 space-y-2.5">
             <a
               id="directions-cta-btn"
@@ -557,7 +541,6 @@
     </section>
   </main>
 
-  <!-- Footer -->
   <footer class="bg-forest-900 text-sand-200 py-8 px-4 border-t border-forest-800 text-sm">
     <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
       <div>
@@ -581,7 +564,7 @@
         mr: 'चहा आणि बन मस्का',
         cat: 'quick',
         tag: 'Hot Road-Trip Essential',
-        price: 'Price TBD',
+        price: 'Ask at counter',
         img: 'images/chai-bun-maska.jpg',
         desc: 'Steaming hot tea and soft bun maska for early morning drives and ghat stops.'
       },
@@ -591,7 +574,7 @@
         mr: 'मिसळ पाव',
         cat: 'quick',
         tag: 'Signature Favorite',
-        price: 'Price TBD',
+        price: 'Ask at counter',
         img: 'images/misal-pav.jpg',
         desc: 'Zanzanit misal served with pav, farsan, onion, lemon, and hot tea.'
       },
@@ -601,7 +584,7 @@
         mr: 'अळू वडी',
         cat: 'quick',
         tag: 'Crispy Snack',
-        price: 'Price TBD',
+        price: 'Ask at counter',
         img: 'images/alu-wadi.jpg',
         desc: 'Crispy Maharashtrian alu wadi served hot with green chili and accompaniments.'
       },
@@ -611,7 +594,7 @@
         mr: 'साबुदाणा वडा आणि चहा',
         cat: 'quick',
         tag: 'Crispy & Comforting',
-        price: 'Price TBD',
+        price: 'Ask at counter',
         img: 'images/sabudana-vada.jpg',
         desc: 'Golden sabudana vada served with curd, green chili, and cutting chai.'
       },
@@ -621,7 +604,7 @@
         mr: 'कांदा भजी',
         cat: 'quick',
         tag: 'Crispy Snack',
-        price: 'Price TBD',
+        price: 'Ask at counter',
         img: 'images/stone-sign.jpg',
         desc: 'Crispy onion bhaji best enjoyed hot on a cool Mulshi morning or evening.'
       },
@@ -631,7 +614,7 @@
         mr: 'पोहे',
         cat: 'quick',
         tag: 'Morning Nashta',
-        price: 'Price TBD',
+        price: 'Ask at counter',
         img: 'images/stone-sign.jpg',
         desc: 'Light, flavorful Maharashtrian poha prepared fresh for breakfast.'
       },
@@ -641,7 +624,7 @@
         mr: 'उपीट',
         cat: 'quick',
         tag: 'Morning Nashta',
-        price: 'Price TBD',
+        price: 'Ask at counter',
         img: 'images/stone-sign.jpg',
         desc: 'Warm, comforting upma served fresh in the morning.'
       },
@@ -651,7 +634,7 @@
         mr: 'पिठलं भाकरी',
         cat: 'veg',
         tag: 'Classic Maharashtrian',
-        price: 'Price TBD',
+        price: 'Ask at counter',
         img: 'images/stone-sign.jpg',
         desc: 'Traditional pithla with bhakari—hearty, rustic, and filling.'
       },
@@ -661,7 +644,7 @@
         mr: 'चिकन थाळी',
         cat: 'nonveg',
         tag: 'Full Meal',
-        price: 'Price TBD',
+        price: 'Ask at counter',
         img: 'images/stone-sign.jpg',
         desc: 'Wholesome chicken thali for a proper lunch or dinner stop.'
       },
@@ -671,7 +654,7 @@
         mr: 'मटण थाळी',
         cat: 'nonveg',
         tag: 'Full Meal',
-        price: 'Price TBD',
+        price: 'Ask at counter',
         img: 'images/stone-sign.jpg',
         desc: 'Rich, traditional mutton thali cooked for big appetites.'
       },
@@ -681,7 +664,7 @@
         mr: 'स्पेशल चिकन व मटण थाळी',
         cat: 'nonveg',
         tag: 'House Special',
-        price: 'Price TBD',
+        price: 'Ask at counter',
         img: 'images/stone-sign.jpg',
         desc: 'Loaded special thali spread for travelers and family feasts.'
       }
@@ -700,7 +683,7 @@
         seeMenuBtn: "See Today's Menu",
         whatsappBtn: 'Plan a Group / Table Stop',
         menuTitle: 'Chai, Nashta, Thali & Road-Trip Staples',
-        menuSub: 'Every dish card shows its photo right with the name so guests know what they\'re getting—prices can be updated anytime in code.'
+        menuSub: "Freshly prepared to order—ask at the counter for today's specials and thali availability."
       },
       mr: {
         navMenu: 'मेन्यू',
@@ -714,24 +697,42 @@
         seeMenuBtn: 'आजचा मेन्यू पहा',
         whatsappBtn: 'ग्रुप / टेबलसाठी संपर्क करा',
         menuTitle: 'चहा, नाश्ता, थाळी आणि प्रवासातील खास पदार्थ',
-        menuSub: 'प्रत्येक पदार्थाच्या नावासोबत त्याचा फोटो दिलेला आहे — दर कोडमध्ये कधीही सहज बदलता येतील.'
+        menuSub: 'ताजे आणि गरमागरम पदार्थ — आजच्या खास पदार्थांसाठी काउंटरवर चौकशी करा.'
       }
     };
 
-    let currentLang = 'en';
-    let currentFilter = 'all';
+    const OPEN_MINUTES = 7 * 60;
+    const CLOSE_MINUTES = 22 * 60;
+
+    const state = {
+      lang: 'en',
+      filter: 'all'
+    };
+
+    const dom = {
+      menuGrid: document.getElementById('menu-grid'),
+      filterButtons: Array.from(document.querySelectorAll('.menu-filter-btn')),
+      langToggle: document.getElementById('lang-toggle'),
+      statusBadge: document.getElementById('open-status-badge'),
+      statusText: document.getElementById('open-status-text'),
+      waForm: document.getElementById('wa-form'),
+      guestName: document.getElementById('guest-name'),
+      waTarget: document.getElementById('wa-target'),
+      arrivalTime: document.getElementById('arrival-time'),
+      guestCount: document.getElementById('guest-count'),
+      orderNotes: document.getElementById('order-notes')
+    };
+
+    function filterMenuItems(items, filter) {
+      if (filter === 'quick') return items.filter((item) => item.cat === 'quick');
+      if (filter === 'veg') return items.filter((item) => item.cat === 'veg' || item.cat === 'quick');
+      if (filter === 'nonveg') return items.filter((item) => item.cat === 'nonveg');
+      return items;
+    }
 
     function renderMenu() {
-      const grid = document.getElementById('menu-grid');
-      const filtered = MENU_ITEMS.filter((item) => {
-        if (currentFilter === 'all') return true;
-        if (currentFilter === 'quick') return item.cat === 'quick';
-        if (currentFilter === 'veg') return item.cat === 'veg' || item.cat === 'quick';
-        if (currentFilter === 'nonveg') return item.cat === 'nonveg';
-        return true;
-      });
-
-      grid.innerHTML = filtered.map((item) => `
+      const visibleItems = filterMenuItems(MENU_ITEMS, state.filter);
+      dom.menuGrid.innerHTML = visibleItems.map((item) => `
         <article class="rounded-2xl bg-white border border-sand-200 overflow-hidden flex flex-col justify-between shadow-xs">
           <div>
             <img
@@ -759,67 +760,94 @@
       `).join('');
     }
 
-    function updateIstStatus() {
-      const now = new Date();
-      const istParts = new Intl.DateTimeFormat('en-US', {
+    // Evaluate against IST regardless of the visitor's local device timezone.
+    function getIstMinutes(date = new Date()) {
+      const parts = new Intl.DateTimeFormat('en-US', {
         timeZone: 'Asia/Kolkata',
         hour: '2-digit',
         minute: '2-digit',
         hour12: false
-      }).formatToParts(now);
+      }).formatToParts(date);
 
-      const hour = Number(istParts.find((p) => p.type === 'hour')?.value || 0);
-      const minute = Number(istParts.find((p) => p.type === 'minute')?.value || 0);
-      const totalMinutes = hour * 60 + minute;
-      const isOpen = totalMinutes >= 7 * 60 && totalMinutes <= 22 * 60;
+      const hour = Number(parts.find((p) => p.type === 'hour')?.value ?? 0);
+      const minute = Number(parts.find((p) => p.type === 'minute')?.value ?? 0);
+      return hour * 60 + minute;
+    }
 
-      const badge = document.getElementById('open-status-badge');
-      const text = document.getElementById('open-status-text');
+    function updateIstStatus() {
+      const minutes = getIstMinutes();
+      const isOpen = minutes >= OPEN_MINUTES && minutes <= CLOSE_MINUTES;
 
       if (isOpen) {
-        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-200 border border-emerald-400/30';
-        text.textContent = 'Open Now (IST)';
+        dom.statusBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-200 border border-emerald-400/30';
+        dom.statusText.textContent = 'Open Now (IST)';
       } else {
-        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-500/20 text-amber-200 border border-amber-400/30';
-        text.textContent = 'Closed Now • Opens 7:00 AM IST';
+        dom.statusBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-500/20 text-amber-200 border border-amber-400/30';
+        dom.statusText.textContent = 'Closed Now • Opens 7:00 AM IST';
       }
     }
 
-    document.querySelectorAll('.menu-filter-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        currentFilter = btn.dataset.filter;
-        document.querySelectorAll('.menu-filter-btn').forEach((b) => {
-          b.className = 'menu-filter-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-sand-100 text-ink-700 hover:bg-sand-200 cursor-pointer';
-        });
-        btn.className = 'menu-filter-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-forest-800 text-white cursor-pointer';
-        renderMenu();
-      });
-    });
+    function applyLanguage(lang) {
+      const dict = I18N[lang];
+      if (!dict) return;
 
-    document.getElementById('lang-toggle').addEventListener('click', () => {
-      currentLang = currentLang === 'en' ? 'mr' : 'en';
-      const dict = I18N[currentLang];
       document.querySelectorAll('[data-i18n]').forEach((el) => {
         const key = el.dataset.i18n;
         if (dict[key]) el.textContent = dict[key];
       });
-    });
+      dom.langToggle.setAttribute('aria-pressed', String(lang === 'mr'));
+    }
 
-    document.getElementById('wa-form').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const name = document.getElementById('guest-name').value.trim();
-      const target = document.getElementById('wa-target').value;
-      const arrival = document.getElementById('arrival-time').value.trim() || 'Not specified';
-      const guests = document.getElementById('guest-count').value || '1';
-      const notes = document.getElementById('order-notes').value.trim() || 'Group / table inquiry';
+    function buildWhatsAppUrl({ name, target, arrival, guests, notes }) {
+      const message = [
+        'Namaskar Raanruchi!',
+        `Name: ${name}`,
+        `Group/Family Size: ${guests}`,
+        `Arrival Time: ${arrival}`,
+        `Notes: ${notes}`
+      ].join('\n');
 
-      const message = `Namaskar Raanruchi!%0AName: ${encodeURIComponent(name)}%0AGroup/Family Size: ${encodeURIComponent(guests)}%0AArrival Time: ${encodeURIComponent(arrival)}%0ANotes: ${encodeURIComponent(notes)}`;
-      window.open(`https://wa.me/${target}?text=${message}`, '_blank', 'noopener,noreferrer');
-    });
+      return `https://wa.me/${target}?text=${encodeURIComponent(message)}`;
+    }
 
-    renderMenu();
-    updateIstStatus();
-    setInterval(updateIstStatus, 60000);
+    function init() {
+      dom.filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.filter = btn.dataset.filter;
+          dom.filterButtons.forEach((b) => {
+            const active = b === btn;
+            b.setAttribute('aria-pressed', String(active));
+            b.className = active
+              ? 'menu-filter-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-forest-800 text-white cursor-pointer'
+              : 'menu-filter-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-sand-100 text-ink-700 hover:bg-sand-200 cursor-pointer';
+          });
+          renderMenu();
+        });
+      });
+
+      dom.langToggle.addEventListener('click', () => {
+        state.lang = state.lang === 'en' ? 'mr' : 'en';
+        applyLanguage(state.lang);
+      });
+
+      dom.waForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const url = buildWhatsAppUrl({
+          name: dom.guestName.value.trim(),
+          target: dom.waTarget.value,
+          arrival: dom.arrivalTime.value.trim() || 'Not specified',
+          guests: dom.guestCount.value || '1',
+          notes: dom.orderNotes.value.trim() || 'Group / table inquiry'
+        });
+        window.open(url, '_blank', 'noopener,noreferrer');
+      });
+
+      renderMenu();
+      updateIstStatus();
+      setInterval(updateIstStatus, 60000);
+    }
+
+    init();
   </script>
 </body>
 </html>
