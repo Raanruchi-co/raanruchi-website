@@ -100,6 +100,188 @@
     </script>
 
     <style>
+      /* ===== Coffee area: pinned zoom background ===== */
+      #coffee-frame {
+        clip-path: inset(10% 8% 10% 8% round 2rem);
+        will-change: clip-path;
+      }
+      #coffee-bg {
+        transform: scale(1.3);
+        will-change: transform;
+        transform-origin: 50% 45%;
+      }
+      .coffee-stage {
+        opacity: 0;
+        transform: translateY(30px);
+        transition:
+          opacity 0.6s ease,
+          transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        pointer-events: none;
+      }
+      .coffee-stage.is-active {
+        opacity: 1;
+        transform: none;
+        pointer-events: auto;
+      }
+      .coffee-dot {
+        transition:
+          background-color 0.3s ease,
+          height 0.3s ease;
+      }
+      .coffee-dot.is-active {
+        background-color: #cc6336;
+        height: 2rem;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #coffee-frame {
+          clip-path: none;
+        }
+        #coffee-bg {
+          transform: none;
+        }
+        .coffee-stage {
+          transition: none;
+        }
+      }
+      /* ===== Scroll reveal animations ===== */
+      .reveal-up {
+        opacity: 0;
+        transform: translateY(40px);
+        transition:
+          opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+          transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        transition-delay: var(--d, 0s);
+      }
+      .reveal-up.is-in {
+        opacity: 1;
+        transform: none;
+      }
+
+      .reveal-line {
+        display: block;
+        overflow: hidden;
+        padding-bottom: 0.1em;
+      }
+      .reveal-line > span {
+        display: block;
+        transform: translateY(110%);
+        transition: transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+        transition-delay: var(--d, 0s);
+      }
+      .reveal-line.is-in > span {
+        transform: none;
+      }
+
+      .reveal-img {
+        clip-path: inset(14% 8% 14% 8% round 1.5rem);
+        transition: clip-path 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .reveal-img img {
+        transform: scale(1.25);
+        transition: transform 1.8s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .reveal-img.is-in {
+        clip-path: inset(0 0 0 0 round 1.5rem);
+      }
+      .reveal-img.is-in img {
+        transform: scale(1);
+      }
+
+      .pool-feature {
+        transition:
+          transform 0.3s ease,
+          background-color 0.3s ease,
+          border-color 0.3s ease;
+      }
+      .pool-feature:hover {
+        transform: translateY(-4px);
+        background-color: rgba(255, 255, 255, 0.1);
+        border-color: rgba(204, 99, 54, 0.6);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .reveal-up,
+        .reveal-line > span,
+        .reveal-img,
+        .reveal-img img {
+          transition: none !important;
+          opacity: 1 !important;
+          transform: none !important;
+          clip-path: none !important;
+        }
+      }
+      /* Light green glass navbar */
+      .nav-glass {
+        background: rgba(214, 240, 222, 0.55);
+        -webkit-backdrop-filter: blur(14px) saturate(1.4);
+        backdrop-filter: blur(14px) saturate(1.4);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+        transition:
+          background-color 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+      .nav-glass.is-scrolled,
+      .nav-glass.is-open {
+        background: rgba(214, 240, 222, 0.93);
+      }
+      .nav-glass.is-scrolled {
+        box-shadow: 0 4px 18px rgba(20, 83, 45, 0.12);
+      }
+
+      .nav-link {
+        position: relative;
+        padding: 0.25rem 0;
+        color: #14532d;
+        transition: opacity 0.2s;
+      }
+      .nav-link::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -2px;
+        height: 2px;
+        width: 0;
+        background: #14532d;
+        transition: width 0.25s ease;
+      }
+      .nav-link:hover::after {
+        width: 100%;
+      }
+
+      .burger span {
+        display: block;
+        width: 22px;
+        height: 2px;
+        border-radius: 2px;
+        background: #14532d;
+        transition:
+          transform 0.3s ease,
+          opacity 0.2s ease;
+      }
+      .burger span + span {
+        margin-top: 5px;
+      }
+      .burger[aria-expanded="true"] span:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+      }
+      .burger[aria-expanded="true"] span:nth-child(2) {
+        opacity: 0;
+      }
+      .burger[aria-expanded="true"] span:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+      }
+
+      .mnav-link {
+        display: block;
+        padding: 0.85rem 1rem;
+        border-radius: 0.75rem;
+        font-weight: 600;
+        color: #14532d;
+      }
+      .mnav-link:hover,
+      .mnav-link:active {
+        background: rgba(20, 83, 45, 0.08);
+      }
       body {
         background-color: #faf7f2;
         color: #1b1917;
@@ -118,6 +300,88 @@
       textarea:focus-visible {
         outline: 3px solid #cc6336;
         outline-offset: 2px;
+      }
+      /* ===== Review popup ===== */
+      .review-pop {
+        position: fixed;
+        inset: 0;
+        z-index: 60;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1rem;
+        background: rgba(22, 41, 31, 0.55);
+        opacity: 0;
+        visibility: hidden;
+        transition:
+          opacity 0.4s ease,
+          visibility 0.4s ease;
+      }
+      .review-pop.is-open {
+        opacity: 1;
+        visibility: visible;
+      }
+      .review-card {
+        position: relative;
+        width: 100%;
+        max-width: 24rem;
+        background: #faf7f2;
+        color: #1b1917;
+        text-align: center;
+        border-radius: 1.25rem;
+        padding: 2.25rem 1.75rem 1.75rem;
+        box-shadow: 0 25px 60px rgba(22, 41, 31, 0.35);
+        transform: translateY(24px) scale(0.96);
+        transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .review-pop.is-open .review-card {
+        transform: none;
+      }
+      .review-card::before {
+        /* classic inner frame */
+        content: "";
+        position: absolute;
+        inset: 0.5rem;
+        border: 1px solid #e4dac8;
+        border-radius: 0.9rem;
+        pointer-events: none;
+      }
+      .review-stars span {
+        display: inline-block;
+        opacity: 0;
+        transform: scale(0.4);
+      }
+      .review-pop.is-open .review-stars span {
+        animation: starPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      }
+      .review-pop.is-open .review-stars span:nth-child(2) {
+        animation-delay: 0.08s;
+      }
+      .review-pop.is-open .review-stars span:nth-child(3) {
+        animation-delay: 0.16s;
+      }
+      .review-pop.is-open .review-stars span:nth-child(4) {
+        animation-delay: 0.24s;
+      }
+      .review-pop.is-open .review-stars span:nth-child(5) {
+        animation-delay: 0.32s;
+      }
+      @keyframes starPop {
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .review-pop,
+        .review-card {
+          transition: none;
+        }
+        .review-stars span {
+          opacity: 1;
+          transform: none;
+          animation: none !important;
+        }
       }
     </style>
   </head>
@@ -245,15 +509,109 @@
       </div>
     </header> -->
     <!-- HERO: pinned section, drone video plays as the visitor scrolls -->
+    <header id="site-header" class="nav-glass sticky top-0 z-40 -mb-16">
+      <div
+        class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3"
+      >
+        <a
+          href="#"
+          class="shrink-0 flex items-center"
+          aria-label="Raanruchi Krushi Paryatan – Home"
+        >
+          <img
+            src="images/raanruchi-logo.png"
+            alt="Raanruchi Krushi Paryatan"
+            class="h-12 sm:h-14 w-auto"
+            width="758"
+            height="510"
+          />
+        </a>
+
+        <!-- Laptop / tablet links -->
+        <nav
+          aria-label="Primary Navigation"
+          class="hidden md:flex items-center gap-6 lg:gap-8 text-sm font-semibold"
+        >
+          <a href="#menu" class="nav-link" data-i18n="navMenu">Menu</a>
+          <a href="#hero-sticky" class="nav-link" data-i18n="navSpot">The Spot</a>
+          <a href="#reviews" class="nav-link" data-i18n="navReviews">Reviews</a>
+          <a href="#reserve" class="nav-link" data-i18n="navReserve"
+            >Group / Table</a
+          >
+          <a href="#location" class="nav-link" data-i18n="navLocation"
+            >Location</a
+          >
+        </nav>
+
+        <div class="flex items-center gap-2">
+          <!-- KEEP your existing <a id="nav-maps-btn" ...> here.
+           Just add "hidden md:inline-block" to its class list. -->
+
+          <!-- Mobile: call button + hamburger -->
+          <a
+            href="tel:+917057272227"
+            aria-label="Call Raanruchi"
+            class="md:hidden w-11 h-11 flex items-center justify-center rounded-xl bg-white/60 text-lg"
+            >📞</a
+          >
+          <button
+            id="nav-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="nav-panel"
+            aria-label="Open menu"
+            class="burger md:hidden w-11 h-11 flex flex-col items-center justify-center rounded-xl bg-white/60"
+          >
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile menu panel -->
+      <div
+        id="nav-panel"
+        class="hidden md:hidden absolute top-full left-0 right-0 px-4 pb-4"
+      >
+        <div
+          class="rounded-2xl p-3 shadow-xl"
+          style="
+            background: rgba(236, 250, 240, 0.97);
+            -webkit-backdrop-filter: blur(14px);
+            backdrop-filter: blur(14px);
+          "
+        >
+          <a href="#menu" class="mnav-link" data-i18n="navMenu">Menu</a>
+          <a href="#hero-sticky" class="mnav-link" data-i18n="navSpot">The Spot</a>
+          <a href="#reviews" class="mnav-link" data-i18n="navReviews"
+            >Reviews</a
+          >
+          <a href="#reserve" class="mnav-link" data-i18n="navReserve"
+            >Group / Table</a
+          >
+          <a href="#location" class="mnav-link" data-i18n="navLocation"
+            >Location</a
+          >
+          <div class="grid grid-cols-2 gap-2 pt-2">
+            <a
+              href="tel:+917057272227"
+              class="text-center px-4 py-3 rounded-xl bg-[#14532d] text-white font-semibold text-sm"
+              >Call Now</a
+            >
+            <a
+              href="#location"
+              class="text-center px-4 py-3 rounded-xl border border-[#14532d]/40 text-[#14532d] font-semibold text-sm"
+              >Directions</a
+            >
+          </div>
+        </div>
+      </div>
+    </header>
     <section
       id="hero"
       class="relative h-[320vh] bg-forest-900"
       aria-label="Raanruchi drone tour"
     >
-      <div
-        id="hero-sticky"
-        class="sticky top-16 h-[calc(100svh-4rem)] overflow-hidden"
-      >
+      <div id="hero-sticky" class="sticky top-0 h-[100svh] overflow-hidden">
         <video
           id="hero-video"
           class="absolute inset-0 w-full h-full object-cover"
@@ -272,7 +630,7 @@
         ></div>
 
         <div
-          class="relative h-full max-w-6xl mx-auto px-4 flex flex-col justify-end pb-10 sm:pb-14 text-white"
+          class="relative h-full max-w-6xl mx-auto px-4 flex flex-col justify-end pb-28 sm:pb-24 text-white"
         >
           <div
             class="inline-flex flex-wrap items-center gap-2 self-start text-xs sm:text-sm font-medium bg-white/15 backdrop-blur px-3.5 py-1.5 rounded-full border border-white/20"
@@ -355,7 +713,7 @@
 
         <div
           id="hero-scroll-hint"
-          class="absolute top-4 left-1/2 -translate-x-1/2 text-xs font-semibold tracking-widest uppercase text-white/90 bg-black/30 backdrop-blur px-3 py-1.5 rounded-full transition-opacity duration-500"
+          class="absolute top-20 left-1/2 -translate-x-1/2 text-xs font-semibold tracking-widest uppercase text-white/90 bg-black/30 backdrop-blur px-3 py-1.5 rounded-full transition-opacity duration-500"
         >
           Scroll to fly through ↓
         </div>
@@ -372,9 +730,229 @@
         </div>
       </div>
     </section>
+    <!-- POOL & WATER SLIDES -->
+    <section
+      id="pool"
+      class="relative py-20 sm:py-28 px-4 bg-forest-900 text-sand-50 overflow-hidden"
+    >
+      <div
+        class="max-w-6xl mx-auto grid lg:grid-cols-12 gap-10 lg:gap-14 items-center"
+      >
+        <div class="lg:col-span-5">
+          <p
+            class="reveal-up text-xs uppercase tracking-widest font-bold text-terracotta-500"
+          >
+            Pool &amp; Water Slides
+          </p>
+          <h2
+            class="mt-3 font-marathi-display text-4xl sm:text-5xl lg:text-6xl leading-tight"
+          >
+            <span class="reveal-line"><span>जेवणाआधी</span></span>
+            <span class="reveal-line"
+              ><span class="text-terracotta-500" style="--d: 0.12s"
+                >एक डुबकी!</span
+              ></span
+            >
+          </h2>
+          <p
+            class="reveal-up mt-4 text-sand-100/85 text-base sm:text-lg max-w-md"
+            style="--d: 0.2s"
+          >
+            Two water slides, a shallow kids' pool and a wide paved deck — a
+            cool break on the drive to Tamhini Ghat, right next to your thali.
+          </p>
+
+          <ul class="mt-8 grid grid-cols-2 gap-3">
+            <li
+              class="reveal-up pool-feature rounded-2xl border border-white/10 bg-white/5 p-4"
+              style="--d: 0.25s"
+            >
+              <span class="text-2xl" aria-hidden="true">🌀</span>
+              <p class="mt-2 font-semibold">Spiral Slide</p>
+            </li>
+            <li
+              class="reveal-up pool-feature rounded-2xl border border-white/10 bg-white/5 p-4"
+              style="--d: 0.33s"
+            >
+              <span class="text-2xl" aria-hidden="true">🛝</span>
+              <p class="mt-2 font-semibold">Straight Speed Slide</p>
+            </li>
+            <li
+              class="reveal-up pool-feature rounded-2xl border border-white/10 bg-white/5 p-4"
+              style="--d: 0.41s"
+            >
+              <span class="text-2xl" aria-hidden="true">👶</span>
+              <p class="mt-2 font-semibold">Kids' Shallow Pool</p>
+            </li>
+            <li
+              class="reveal-up pool-feature rounded-2xl border border-white/10 bg-white/5 p-4"
+              style="--d: 0.49s"
+            >
+              <span class="text-2xl" aria-hidden="true">🌿</span>
+              <p class="mt-2 font-semibold">Deck &amp; Lawns</p>
+            </li>
+          </ul>
+
+          <div class="reveal-up mt-8 flex flex-wrap gap-3" style="--d: 0.55s">
+            <a
+              href="#reserve"
+              class="px-5 py-3 rounded-xl bg-terracotta-600 hover:bg-terracotta-500 text-white font-semibold text-sm sm:text-base transition shadow-md"
+            >
+              Plan a Pool Visit
+            </a>
+            <a
+              href="tel:+917057272227"
+              class="px-5 py-3 rounded-xl border border-white/40 hover:bg-white/10 text-white font-semibold text-sm sm:text-base transition"
+            >
+              Ask Timings &amp; Charges
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <figure
+            class="reveal-img relative aspect-[4/3] sm:aspect-[16/10] overflow-hidden rounded-3xl shadow-2xl"
+          >
+            <div
+              data-parallax="0.08"
+              class="absolute inset-x-0"
+              style="top: -8%; bottom: -8%"
+            >
+              <img
+                src="videos/raanruchi-pool-poster.jpg"
+                alt="Aerial view of the Raanruchi pool with spiral and straight water slides, kids' pool and paved deck"
+                class="w-full h-full object-cover"
+                loading="lazy"
+              />
+            </div>
+            <figcaption
+              class="absolute left-4 bottom-4 text-xs font-semibold tracking-wide uppercase bg-black/40 backdrop-blur px-3 py-1.5 rounded-full"
+            >
+              Aerial view · Raanruchi pool
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+    <!-- COFFEE AREA: pinned background that zooms while scrolling -->
+    <section
+      id="coffee"
+      class="relative h-[300vh] bg-sand-50"
+      aria-label="Raanruchi coffee area"
+    >
+      <div class="sticky top-0 h-[100svh] overflow-hidden">
+        <div
+          id="coffee-frame"
+          class="absolute inset-0 overflow-hidden bg-forest-900"
+        >
+          <img
+            id="coffee-bg"
+            src="images/raanruchi-coffee-area.jpg"
+            alt="Raanruchi coffee area: a covered pavilion with hand-painted Warli art walls, arches and a view of the hills"
+            class="absolute inset-0 w-full h-full object-cover"
+            loading="lazy"
+          />
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-forest-900/85 via-forest-900/20 to-forest-900/30"
+            aria-hidden="true"
+          ></div>
+        </div>
+
+        <!-- Stage text cards -->
+        <div
+          class="relative h-full max-w-6xl mx-auto px-4 flex items-end pb-16 sm:pb-20"
+        >
+          <div class="relative w-full max-w-xl min-h-[15rem] sm:min-h-[13rem]">
+            <div
+              class="coffee-stage is-active absolute inset-x-0 bottom-0 rounded-3xl bg-sand-50/90 backdrop-blur-md p-6 sm:p-8 shadow-2xl"
+            >
+              <p
+                class="text-xs uppercase tracking-widest font-bold text-terracotta-600"
+              >
+                Coffee Area
+              </p>
+              <h2
+                class="mt-2 font-marathi-display text-3xl sm:text-5xl leading-tight text-forest-900"
+              >
+                चहा-कॉफी, डोंगर आणि
+                <span class="text-terracotta-600">गप्पा</span>
+              </h2>
+              <p class="mt-3 text-ink-700 text-sm sm:text-base">
+                A breezy covered pavilion for your chai or coffee break, with
+                the Mulshi hills all around.
+              </p>
+            </div>
+
+            <div
+              class="coffee-stage absolute inset-x-0 bottom-0 rounded-3xl bg-sand-50/90 backdrop-blur-md p-6 sm:p-8 shadow-2xl"
+            >
+              <p
+                class="text-xs uppercase tracking-widest font-bold text-terracotta-600"
+              >
+                वारली कला
+              </p>
+              <h3
+                class="mt-2 text-2xl sm:text-4xl font-bold leading-tight text-forest-900"
+              >
+                Hand-painted Warli walls
+              </h3>
+              <p class="mt-3 text-ink-700 text-sm sm:text-base">
+                Village processions, dancers and farm life painted in
+                traditional Warli style. A perfect backdrop for family photos.
+              </p>
+            </div>
+
+            <div
+              class="coffee-stage absolute inset-x-0 bottom-0 rounded-3xl bg-forest-900/90 backdrop-blur-md p-6 sm:p-8 shadow-2xl text-sand-50"
+            >
+              <p
+                class="text-xs uppercase tracking-widest font-bold text-terracotta-500"
+              >
+                Open-air views
+              </p>
+              <h3 class="mt-2 text-2xl sm:text-4xl font-bold leading-tight">
+                Arches, breeze &amp; hill views
+              </h3>
+              <p class="mt-3 text-sand-100/85 text-sm sm:text-base">
+                Roomy enough for groups and family get-togethers. Tell us when
+                you're coming and we'll keep it ready.
+              </p>
+              <div class="mt-5 flex flex-wrap gap-3">
+                <a
+                  href="#menu"
+                  class="px-5 py-3 rounded-xl bg-terracotta-600 hover:bg-terracotta-500 text-white font-semibold text-sm transition"
+                  >See Today's Menu</a
+                >
+                <a
+                  href="#reserve"
+                  class="px-5 py-3 rounded-xl border border-white/40 hover:bg-white/10 text-white font-semibold text-sm transition"
+                  >Plan a Group Visit</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stage indicator -->
+        <div
+          class="absolute right-4 sm:right-8 top-1/2 -translate-y-1/2 flex flex-col items-center gap-2"
+          aria-hidden="true"
+        >
+          <span
+            class="coffee-dot is-active block w-1.5 h-3 rounded-full bg-white/50"
+          ></span>
+          <span
+            class="coffee-dot block w-1.5 h-3 rounded-full bg-white/50"
+          ></span>
+          <span
+            class="coffee-dot block w-1.5 h-3 rounded-full bg-white/50"
+          ></span>
+        </div>
+      </div>
+    </section>
 
     <!-- Intro + landmark (moved out of the hero) -->
-    <section
+    <!-- <section
       class="border-b border-sand-200 bg-gradient-to-b from-sand-100 to-sand-50"
     >
       <div
@@ -415,9 +993,10 @@
           </figure>
         </div>
       </div>
-    </section>
-    <!-- <main id="main-content">
-      <section
+    </section> -->
+
+    <main id="main-content">
+      <!-- <section
         class="relative overflow-hidden border-b border-sand-200 bg-gradient-to-b from-sand-100 to-sand-50"
       >
         <div class="max-w-6xl mx-auto px-4 py-10 lg:py-12 space-y-7">
@@ -542,7 +1121,7 @@
             </div>
           </div>
         </div>
-      </section>
+      </section> -->
 
       <section
         aria-label="Traveler Amenities"
@@ -678,157 +1257,6 @@
           id="menu-grid"
           class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"
         ></div>
-      </section>
-
-      <section
-        id="spot"
-        class="py-14 px-4 bg-sand-100/70 border-y border-sand-200"
-      >
-        <div class="max-w-6xl mx-auto">
-          <div class="mb-8">
-            <p
-              class="text-xs uppercase tracking-widest font-bold text-terracotta-600"
-            >
-              Space & Surroundings
-            </p>
-            <h2 class="text-3xl sm:text-4xl font-bold text-forest-900 mt-1">
-              Open Air, Hills & Poolside Space
-            </h2>
-            <p class="text-ink-700 mt-1 text-sm sm:text-base max-w-3xl">
-              Whether you are stopping for a quick 15-minute tea break on the
-              way to Tamhini Ghat or relaxing with family and friends beside the
-              hills, pool, and lotus pond—there is plenty of room to breathe.
-            </p>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            <figure
-              class="rounded-2xl overflow-hidden bg-white border border-sand-200"
-            >
-              <img
-                src="images/daylight-pavilion.jpg"
-                alt="Two-tier covered pavilion and pool in daylight at Raanruchi"
-                class="w-full h-60 object-cover"
-                loading="lazy"
-              />
-              <figcaption class="p-3 text-sm font-medium text-ink-700">
-                Two-Tier Covered Pavilion & Pool
-              </figcaption>
-            </figure>
-
-            <figure
-              class="rounded-2xl overflow-hidden bg-white border border-sand-200"
-            >
-              <img
-                src="images/dining-roof.jpg"
-                alt="Red-tiled dining shelter surrounded by palms at dusk"
-                class="w-full h-60 object-cover"
-                loading="lazy"
-              />
-              <figcaption class="p-3 text-sm font-medium text-ink-700">
-                Red-Tiled Pavilion & Palms
-              </figcaption>
-            </figure>
-
-            <figure
-              class="rounded-2xl overflow-hidden bg-white border border-sand-200"
-            >
-              <img
-                src="images/hills-pool-view.jpg"
-                alt="Pool edge facing Mulshi hills at sunset"
-                class="w-full h-60 object-cover"
-                loading="lazy"
-              />
-              <figcaption class="p-3 text-sm font-medium text-ink-700">
-                Poolside View Toward Mulshi Hills
-              </figcaption>
-            </figure>
-
-            <figure
-              class="rounded-2xl overflow-hidden bg-white border border-sand-200"
-            >
-              <img
-                src="images/lotus-pond.jpg"
-                alt="Lotus bud and lily pads in round planter pond surrounded by greenery"
-                class="w-full h-60 object-cover"
-                loading="lazy"
-              />
-              <figcaption class="p-3 text-sm font-medium text-ink-700">
-                Lotus Pond & Garden Corner
-              </figcaption>
-            </figure>
-
-            <figure
-              class="rounded-2xl overflow-hidden bg-white border border-sand-200"
-            >
-              <img
-                src="images/pool-slides-day.jpg"
-                alt="Swimming pool with colorful water slides and hills in the background"
-                class="w-full h-60 object-cover"
-                loading="lazy"
-              />
-              <figcaption class="p-3 text-sm font-medium text-ink-700">
-                Pool, Slides & Hill Backdrop
-              </figcaption>
-            </figure>
-
-            <figure
-              class="rounded-2xl overflow-hidden bg-white border border-sand-200"
-            >
-              <img
-                src="images/courtyard-sunset.jpg"
-                alt="Golden hour sunset over the open courtyard and hills"
-                class="w-full h-60 object-cover"
-                loading="lazy"
-              />
-              <figcaption class="p-3 text-sm font-medium text-ink-700">
-                Golden Hour Courtyard
-              </figcaption>
-            </figure>
-
-            <figure
-              class="rounded-2xl overflow-hidden bg-white border border-sand-200"
-            >
-              <img
-                src="images/sunset-pavilion-1.jpg"
-                alt="Sunset glow reflecting on the water beside the two-tier pavilion"
-                class="w-full h-60 object-cover"
-                loading="lazy"
-              />
-              <figcaption class="p-3 text-sm font-medium text-ink-700">
-                Evening Glow by the Pavilion
-              </figcaption>
-            </figure>
-
-            <figure
-              class="rounded-2xl overflow-hidden bg-white border border-sand-200"
-            >
-              <img
-                src="images/sunset-pool.jpg"
-                alt="Sunset sky and palm reflections over the pool"
-                class="w-full h-60 object-cover"
-                loading="lazy"
-              />
-              <figcaption class="p-3 text-sm font-medium text-ink-700">
-                Sunset Reflections
-              </figcaption>
-            </figure>
-
-            <figure
-              class="rounded-2xl overflow-hidden bg-white border border-sand-200"
-            >
-              <img
-                src="images/sunset-slides.jpg"
-                alt="Sunset view with water slides and dining pavilion"
-                class="w-full h-60 object-cover"
-                loading="lazy"
-              />
-              <figcaption class="p-3 text-sm font-medium text-ink-700">
-                Dusk Over the Slides & Deck
-              </figcaption>
-            </figure>
-          </div>
-        </div>
       </section>
 
       <section id="reviews" class="py-14 px-4 max-w-6xl mx-auto">
@@ -998,7 +1426,7 @@
                 class="w-full px-3.5 py-2.5 rounded-xl border border-sand-200 bg-sand-50 text-ink-900"
               >
                 <option value="917057272227">+91 70572 72227</option>
-                <option value="918600220006">+91 86002 20006</option>
+                <!-- <option value="918600220006">+91 86002 20006</option> -->
               </select>
             </div>
 
@@ -1106,9 +1534,9 @@
                     >
                   </div>
                   <div>
-                    <a href="tel:+918600220006" class="hover:underline"
+                    <!-- <a href="tel:+918600220006" class="hover:underline"
                       >+91 86002 20006</a
-                    >
+                    > -->
                   </div>
                 </div>
               </div>
@@ -1153,7 +1581,7 @@
           </div>
         </div>
       </section>
-    </main> -->
+    </main>
 
     <footer
       class="bg-forest-900 text-sand-200 py-8 px-4 border-t border-forest-800 text-sm"
@@ -1175,13 +1603,318 @@
           <div>
             Contact:
             <a href="tel:+917057272227" class="underline">70572 72227</a> •
-            <a href="tel:+918600220006" class="underline">86002 20006</a>
+            <!-- <a href="tel:+918600220006" class="underline">86002 20006</a> -->
           </div>
         </div>
       </div>
     </footer>
+    <!-- REVIEW POPUP -->
+    <div
+      id="review-pop"
+      class="review-pop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="review-pop-title"
+      aria-hidden="true"
+    >
+      <div class="review-card">
+        <button
+          type="button"
+          data-review-close
+          class="absolute top-3 right-3 w-9 h-9 rounded-full text-ink-500 hover:bg-sand-200 hover:text-forest-900 text-xl leading-none transition"
+          aria-label="Close"
+        >
+          &times;
+        </button>
+
+        <p
+          class="text-xs uppercase tracking-[0.25em] font-bold text-terracotta-600"
+        >
+          Raanruchi
+        </p>
+        <h2
+          id="review-pop-title"
+          class="mt-2 font-marathi-display text-3xl text-forest-900 leading-tight"
+        >
+          आमची चव आवडली?
+        </h2>
+        <div
+          class="review-stars mt-3 text-3xl text-terracotta-500 tracking-wider"
+          aria-hidden="true"
+        >
+          <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+        </div>
+        <div class="mx-auto my-4 w-16 h-px bg-sand-200"></div>
+        <p class="text-sm text-ink-700 leading-relaxed">
+          Enjoyed your stop at Raanruchi? A quick Google review helps other
+          travellers on the Tamhini road find us.
+        </p>
+
+        <a
+          href="https://search.google.com/local/writereview?placeid=ChIJy9Bxu2mjwjsRWbwdT9-p3TE"
+          target="_blank"
+          rel="noopener"
+          data-review-done
+          class="mt-6 block w-full px-5 py-3 rounded-xl bg-forest-800 hover:bg-forest-900 text-white font-semibold transition shadow-md"
+        >
+          Write a Review
+        </a>
+        <button
+          type="button"
+          data-review-close
+          class="mt-3 text-sm font-semibold text-ink-500 hover:text-forest-900 transition"
+        >
+          Maybe later
+        </button>
+      </div>
+    </div>
 
     <script>
+      function initCoffeeScroll() {
+        const section = document.getElementById("coffee");
+        const frame = document.getElementById("coffee-frame");
+        const bg = document.getElementById("coffee-bg");
+        if (!section || !frame || !bg) return;
+        const stages = Array.from(section.querySelectorAll(".coffee-stage"));
+        const dots = Array.from(section.querySelectorAll(".coffee-dot"));
+        const reduce = window.matchMedia(
+          "(prefers-reduced-motion: reduce)",
+        ).matches;
+
+        const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+        const ease = (t) => 1 - Math.pow(1 - t, 3);
+        let ticking = false;
+
+        function update() {
+          ticking = false;
+          const rect = section.getBoundingClientRect();
+          const scrollable = section.offsetHeight - window.innerHeight;
+          // Starts a bit before pinning so the "window" opens as the section arrives
+          const p = clamp(
+            (window.innerHeight * 0.6 - rect.top) /
+              (scrollable + window.innerHeight * 0.6),
+            0,
+            1,
+          );
+
+          if (!reduce) {
+            // 1) Frame opens from a rounded window to full screen (first 30%)
+            const open = ease(clamp(p / 0.3, 0, 1));
+            const iy = 10 * (1 - open),
+              ix = 8 * (1 - open),
+              r = 2 * (1 - open);
+            frame.style.clipPath = `inset(${iy}% ${ix}% ${iy}% ${ix}% round ${r}rem)`;
+
+            // 2) Zoom out 1.3 -> 1.0 (0-55%), then slowly zoom back in to 1.15 with a slight drift
+            let scale, shiftX;
+            if (p < 0.55) {
+              const t = ease(p / 0.55);
+              scale = 1.3 - 0.3 * t;
+              shiftX = 0;
+            } else {
+              const t = (p - 0.55) / 0.45;
+              scale = 1 + 0.15 * t;
+              shiftX = -3 * t;
+            }
+            bg.style.transform = `translate3d(${shiftX}%, 0, 0) scale(${scale.toFixed(4)})`;
+          }
+
+          // 3) Swap text cards
+          const idx = Math.min(
+            stages.length - 1,
+            Math.floor(clamp((p - 0.1) / 0.85, 0, 0.999) * stages.length),
+          );
+          stages.forEach((el, i) =>
+            el.classList.toggle("is-active", i === idx),
+          );
+          dots.forEach((el, i) => el.classList.toggle("is-active", i === idx));
+        }
+
+        window.addEventListener(
+          "scroll",
+          () => {
+            if (!ticking) {
+              ticking = true;
+              requestAnimationFrame(update);
+            }
+          },
+          { passive: true },
+        );
+        window.addEventListener("resize", update);
+        update();
+      }
+      function initReviewPopup() {
+        const pop = document.getElementById("review-pop");
+        if (!pop) return;
+        const KEY = "raanruchi-review-pop";
+        const INTERVAL = 50000; // 5 seconds
+
+        // Stop for good once the visitor has clicked "Write a Review"
+        try {
+          if (localStorage.getItem(KEY) === "done") return;
+        } catch (e) {}
+
+        let lastFocus = null,
+          timer = null;
+
+        function schedule() {
+          clearTimeout(timer);
+          timer = setTimeout(open, INTERVAL);
+        }
+        function open() {
+          // Don't interrupt someone typing in the booking form; try again later
+          const a = document.activeElement;
+          if (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))
+            return schedule();
+          lastFocus = a;
+          pop.classList.add("is-open");
+          pop.setAttribute("aria-hidden", "false");
+          pop
+            .querySelector("[data-review-done]")
+            .focus({ preventScroll: true });
+        }
+        function close(done) {
+          pop.classList.remove("is-open");
+          pop.setAttribute("aria-hidden", "true");
+          if (lastFocus && lastFocus.focus)
+            lastFocus.focus({ preventScroll: true });
+          if (done) {
+            clearTimeout(timer);
+            try {
+              localStorage.setItem(KEY, "done");
+            } catch (e) {}
+          } else {
+            schedule(); // show again 5 seconds after closing
+          }
+        }
+
+        pop
+          .querySelectorAll("[data-review-close]")
+          .forEach((b) => b.addEventListener("click", () => close(false)));
+        pop
+          .querySelector("[data-review-done]")
+          .addEventListener("click", () => close(true));
+        pop.addEventListener("click", (e) => {
+          if (e.target === pop) close(false);
+        });
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape" && pop.classList.contains("is-open"))
+            close(false);
+        });
+
+        schedule(); // first popup 5 seconds after the page opens
+      }
+      try {
+        initReviewPopup();
+      } catch (e) {
+        console.error(e);
+      }
+      try {
+        initCoffeeScroll();
+      } catch (e) {
+        console.error(e);
+      }
+      function initReveals() {
+        // Also animate headings and photos in the existing sections
+        document
+          .querySelectorAll("section:not(#hero):not(#pool)")
+          .forEach((sec) => {
+            sec.querySelectorAll("h2, figure").forEach((el, i) => {
+              el.classList.add("reveal-up");
+              el.style.setProperty("--d", Math.min(i, 5) * 0.08 + "s");
+            });
+          });
+
+        const els = document.querySelectorAll(
+          ".reveal-up, .reveal-line, .reveal-img",
+        );
+        const reduce = window.matchMedia(
+          "(prefers-reduced-motion: reduce)",
+        ).matches;
+        if (reduce || !("IntersectionObserver" in window)) {
+          els.forEach((el) => el.classList.add("is-in"));
+        } else {
+          const io = new IntersectionObserver(
+            (entries) =>
+              entries.forEach((e) => {
+                if (e.isIntersecting) {
+                  e.target.classList.add("is-in");
+                  io.unobserve(e.target);
+                }
+              }),
+            { threshold: 0.15, rootMargin: "0px 0px -5% 0px" },
+          );
+          els.forEach((el) => io.observe(el));
+        }
+
+        // Gentle parallax on [data-parallax] images
+        const px = Array.from(document.querySelectorAll("[data-parallax]"));
+        if (reduce || !px.length) return;
+        let ticking = false;
+        function update() {
+          px.forEach((el) => {
+            const r = el.parentElement.getBoundingClientRect();
+            if (r.bottom < 0 || r.top > innerHeight) return;
+            const offset = r.top + r.height / 2 - innerHeight / 2;
+            el.style.transform =
+              "translate3d(0," +
+              (-offset * parseFloat(el.dataset.parallax)).toFixed(1) +
+              "px,0)";
+          });
+          ticking = false;
+        }
+        window.addEventListener(
+          "scroll",
+          () => {
+            if (!ticking) {
+              ticking = true;
+              requestAnimationFrame(update);
+            }
+          },
+          { passive: true },
+        );
+        update();
+      }
+
+      try {
+        initReveals();
+      } catch (e) {
+        console.error(e);
+      }
+      function initNavbar() {
+        const header = document.getElementById("site-header");
+        const btn = document.getElementById("nav-toggle");
+        const panel = document.getElementById("nav-panel");
+        if (!header) return;
+
+        const onScroll = () =>
+          header.classList.toggle("is-scrolled", window.scrollY > 40);
+        window.addEventListener("scroll", onScroll, { passive: true });
+        onScroll();
+
+        if (!btn || !panel) return;
+        const setOpen = (open) => {
+          btn.setAttribute("aria-expanded", String(open));
+          btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+          panel.classList.toggle("hidden", !open);
+          header.classList.toggle("is-open", open);
+        };
+        btn.addEventListener("click", () =>
+          setOpen(btn.getAttribute("aria-expanded") !== "true"),
+        );
+        panel
+          .querySelectorAll("a")
+          .forEach((a) => a.addEventListener("click", () => setOpen(false)));
+        window.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") setOpen(false);
+        });
+        window
+          .matchMedia("(min-width: 768px)")
+          .addEventListener("change", (e) => {
+            if (e.matches) setOpen(false);
+          });
+      }
+
       const MENU_ITEMS = [
         {
           id: "chai",
@@ -1230,7 +1963,7 @@
           cat: "quick",
           tag: "Crispy Snack",
           price: "Ask at counter",
-          img: "images/stone-sign.jpg",
+          img: "images/Kandabhaji.png",
           desc: "Crispy onion bhaji best enjoyed hot on a cool Mulshi morning or evening.",
         },
         {
@@ -1240,7 +1973,7 @@
           cat: "quick",
           tag: "Morning Nashta",
           price: "Ask at counter",
-          img: "images/stone-sign.jpg",
+          img: "images/Pohe.png",
           desc: "Light, flavorful Maharashtrian poha prepared fresh for breakfast.",
         },
         {
@@ -1250,7 +1983,7 @@
           cat: "quick",
           tag: "Morning Nashta",
           price: "Ask at counter",
-          img: "images/stone-sign.jpg",
+          img: "images/upit.png",
           desc: "Warm, comforting upma served fresh in the morning.",
         },
         {
@@ -1260,7 +1993,7 @@
           cat: "veg",
           tag: "Classic Maharashtrian",
           price: "Ask at counter",
-          img: "images/stone-sign.jpg",
+          img: "images/pithal-bhakari.png",
           desc: "Traditional pithla with bhakari—hearty, rustic, and filling.",
         },
         {
@@ -1270,7 +2003,7 @@
           cat: "nonveg",
           tag: "Full Meal",
           price: "Ask at counter",
-          img: "images/stone-sign.jpg",
+          img: "images/chickenthali.png",
           desc: "Wholesome chicken thali for a proper lunch or dinner stop.",
         },
         {
@@ -1280,7 +2013,7 @@
           cat: "nonveg",
           tag: "Full Meal",
           price: "Ask at counter",
-          img: "images/stone-sign.jpg",
+          img: "images/muttonthali.png",
           desc: "Rich, traditional mutton thali cooked for big appetites.",
         },
         {
@@ -1290,7 +2023,7 @@
           cat: "nonveg",
           tag: "House Special",
           price: "Ask at counter",
-          img: "images/stone-sign.jpg",
+          img: "images/specialthali.png",
           desc: "Loaded special thali spread for travelers and family feasts.",
         },
       ];
@@ -1372,31 +2105,31 @@
         dom.menuGrid.innerHTML = visibleItems
           .map(
             (item) => `
-        <article class="rounded-2xl bg-white border border-sand-200 overflow-hidden flex flex-col justify-between shadow-xs">
-          <div>
-            <img
-              src="${item.img}"
-              alt="${item.name} (${item.mr}) at Raanruchi"
-              class="w-full h-48 object-cover border-b border-sand-100"
-              loading="lazy"
-            />
-            <div class="p-5">
-              <div class="flex items-start justify-between gap-2">
-                <div>
-                  <h3 class="text-lg font-bold text-forest-900">${item.name}</h3>
-                  <p class="text-sm font-semibold text-terracotta-600">${item.mr}</p>
-                </div>
-                <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-sand-100 text-ink-700 shrink-0">${item.tag}</span>
-              </div>
-              <p class="text-sm text-ink-700 mt-2.5">${item.desc}</p>
-            </div>
-          </div>
-          <div class="px-5 py-3 border-t border-sand-100 bg-sand-50/60 flex items-center justify-between text-xs font-semibold text-forest-800">
-            <span>${item.price}</span>
-            <span>7:00 AM – 10:00 PM</span>
-          </div>
-        </article>
-      `,
+                    <article class="rounded-2xl bg-white border border-sand-200 overflow-hidden flex flex-col justify-between shadow-xs">
+                      <div>
+                        <img
+                          src="${item.img}"
+                          alt="${item.name} (${item.mr}) at Raanruchi"
+                          class="w-full h-48 object-cover border-b border-sand-100"
+                          loading="lazy"
+                        />
+                        <div class="p-5">
+                          <div class="flex items-start justify-between gap-2">
+                            <div>
+                              <h3 class="text-lg font-bold text-forest-900">${item.name}</h3>
+                              <p class="text-sm font-semibold text-terracotta-600">${item.mr}</p>
+                            </div>
+                            <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-sand-100 text-ink-700 shrink-0">${item.tag}</span>
+                          </div>
+                          <p class="text-sm text-ink-700 mt-2.5">${item.desc}</p>
+                        </div>
+                      </div>
+                      <div class="px-5 py-3 border-t border-sand-100 bg-sand-50/60 flex items-center justify-between text-xs font-semibold text-forest-800">
+                        <span>${item.price}</span>
+                        <span>7:00 AM – 10:00 PM</span>
+                      </div>
+                    </article>
+                  `,
           )
           .join("");
       }
@@ -1430,6 +2163,7 @@
             "inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-500/20 text-amber-200 border border-amber-400/30";
           dom.statusText.textContent = "Closed Now • Opens 7:00 AM IST";
         }
+        if (!dom.statusBadge || !dom.statusText) return;
       }
 
       function applyLanguage(lang) {
@@ -1440,7 +2174,7 @@
           const key = el.dataset.i18n;
           if (dict[key]) el.textContent = dict[key];
         });
-        dom.langToggle.setAttribute("aria-pressed", String(lang === "mr"));
+        dom.langToggle?.setAttribute("aria-pressed", String(lang === "mr"));
       }
 
       function buildWhatsAppUrl({ name, target, arrival, guests, notes }) {
@@ -1470,10 +2204,12 @@
           });
         });
 
-        dom.langToggle.addEventListener("click", () => {
-          state.lang = state.lang === "en" ? "mr" : "en";
-          applyLanguage(state.lang);
-        });
+        if (dom.langToggle)
+          if (dom.langToggle)
+            dom.langToggle.addEventListener("click", () => {
+              state.lang = state.lang === "en" ? "mr" : "en";
+              applyLanguage(state.lang);
+            });
 
         dom.waForm.addEventListener("submit", (e) => {
           e.preventDefault();
@@ -1491,21 +2227,6 @@
         updateIstStatus();
         setInterval(updateIstStatus, 60000);
       }
-      const drone = document.getElementById("bg-drone");
-      let target = 0,
-        ticking = false;
-      function onScroll() {
-        const max = document.documentElement.scrollHeight - innerHeight;
-        target = (scrollY / max) * (drone.duration || 0);
-        if (!ticking) {
-          ticking = true;
-          requestAnimationFrame(() => {
-            drone.currentTime = target;
-            ticking = false;
-          });
-        }
-      }
-      addEventListener("scroll", onScroll, { passive: true });
       function initHeroScrub() {
         const hero = document.getElementById("hero");
         const sticky = document.getElementById("hero-sticky");
@@ -1513,15 +2234,12 @@
         const bar = document.getElementById("hero-progress");
         const hint = document.getElementById("hero-scroll-hint");
         const stages = Array.from(document.querySelectorAll(".hero-stage"));
-        if (!hero || !video) return;
-
-        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-          hero.style.height = "auto";
-          sticky.style.position = "relative";
-          hint.style.display = "none";
+        if (!hero || !sticky || !video) {
+          console.error("Hero elements missing", { hero, sticky, video });
           return;
         }
 
+        video.muted = true;
         let target = 0,
           current = 0,
           rafId = null;
@@ -1534,8 +2252,8 @@
         }
 
         function updateUi(p) {
-          bar.style.transform = "scaleX(" + p.toFixed(3) + ")";
-          hint.style.opacity = p > 0.03 ? "0" : "1";
+          if (bar) bar.style.transform = "scaleX(" + p.toFixed(3) + ")";
+          if (hint) hint.style.opacity = p > 0.03 ? "0" : "1";
           const idx = Math.min(
             stages.length - 1,
             Math.floor(p * stages.length),
@@ -1564,22 +2282,50 @@
           }
         }
 
-        video.addEventListener("loadedmetadata", () => {
-          const pr = video.play();
-          if (pr && pr.then) pr.then(() => video.pause()).catch(() => {});
-          onScroll();
-        });
+        video.addEventListener(
+          "loadedmetadata",
+          () => {
+            console.log("Hero video ready. Duration:", video.duration);
+            const pr = video.play();
+            if (pr && pr.then) pr.then(() => video.pause()).catch(() => {});
+            onScroll();
+          },
+          { once: true },
+        );
 
-        window.addEventListener("scroll", onScroll, { passive: true });
-        window.addEventListener("resize", onScroll);
-        onScroll();
-      }
+        // Download the whole clip first, so scrubbing works on any server
+        const srcEl = video.querySelector("source");
+        const url =
+          (srcEl && srcEl.getAttribute("src")) || video.getAttribute("src");
+        fetch(url)
+          .then((r) => {
+            if (!r.ok) throw new Error("HTTP " + r.status + " for " + url);
+            return r.blob();
+          })
+          .then((blob) => {
+            video.src = URL.createObjectURL(blob);
+            video.load();
+          })
+          .catch((e) =>
+            console.error(
+              "Hero video failed to load:",
+              e.message,
+              "- check the file path, and open the site through a server, not by double-clicking.",
+            ),
+          );
 
-      initHeroScrub();
-      init();
-      init();
+       window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  onScroll();
+}
+
+try { initNavbar(); } catch (e) { console.error(e); }
+try { initHeroScrub(); } catch (e) { console.error(e); }
+try { init(); } catch (e) { console.error(e); }
+</script>
     </script>
   </body>
+<<<<<<< HEAD
   <video
     id="bg-drone"
     class="fixed inset-0 w-full h-full object-cover -z-10"
@@ -1592,3 +2338,6 @@
   ></video>
   <div class="fixed inset-0 bg-forest-900/40 -z-10 pointer-events-none"></div>
 </html>
+=======
+</html>
+>>>>>>> 074b27b (all updates at once)
